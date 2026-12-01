@@ -7,7 +7,7 @@ library(readxl)
 
 #Title IV, US only - 
 
-HR_1 <- read.csv("C:/Users/annas/Downloads/Data_9-12-2022---168.csv")
+HR_1 <- read.csv("Data_9-12-2022---168.csv")
 HR_1$X <- NULL
 
 colnames(HR_1) <- gsub("\\.\\.(SAL|FLAGS|HD)2020", "", colnames(HR_1))
@@ -38,7 +38,7 @@ HR_1 <- HR_1 %>%
   mutate(family_admin = sum(sum_admin, na.rm=TRUE))
 
 #filter by IDs
-staterankings2022_IDs <- read_excel("C:/Users/annas/OneDrive - The American Council of Trustees Alumni/staterankings2022_IDs.xlsx")
+staterankings2022_IDs <- read_excel("staterankings2022_IDs.xlsx")
 HR_1 <- subset(HR_1, HR_1$UnitID %in% staterankings2022_IDs$IPEDS)
 
 #make sure all "2 families" have a parent with the data
@@ -76,7 +76,7 @@ HR_1$rank <- rank(HR_1$state_ratio)
 finance_survey_staterankings <- read.csv("C:/Users/annas/OneDrive - The American Council of Trustees Alumni/Desktop/Data_9-13-2022---391.csv")
 finance_survey_staterankings$X <- NULL
 
-HR_2 <- read.csv("C:/Users/annas/Downloads/Data_9-12-2022---168.csv")
+HR_2 <- read.csv("Data_9-12-2022---168.csv")
 
 finance_survey_staterankings$state <- HR_2[match(finance_survey_staterankings$UnitID, HR_2$UnitID), 11]
 
