@@ -73,7 +73,7 @@ HR_1$rank <- rank(HR_1$state_ratio)
 #(usually the main campus). In these rare cases, we divided the total spending by all students within the system, 
 #even students at schools outside of our survey, to account for the total per-student spending.]
 
-finance_survey_staterankings <- read.csv("C:/Users/annas/OneDrive - The American Council of Trustees Alumni/Desktop/Data_9-13-2022---391.csv")
+finance_survey_staterankings <- read.csv("Data_9-13-2022---391.csv")
 finance_survey_staterankings$X <- NULL
 
 HR_2 <- read.csv("Data_9-12-2022---168.csv")
@@ -94,7 +94,7 @@ finance_survey_staterankings <- finance_survey_staterankings %>%
   group_by(familyID) %>%
   mutate(family_FTE = sum(Full.time.equivalent.fall.enrollment, na.rm=TRUE))
 
-staterankings2022_IDs <- read_excel("C:/Users/annas/OneDrive - The American Council of Trustees Alumni/staterankings2022_IDs.xlsx")
+staterankings2022_IDs <- read_excel("staterankings2022_IDs.xlsx")
 finance_survey_staterankings <- subset(finance_survey_staterankings, finance_survey_staterankings$UnitID %in% staterankings2022_IDs$IPEDS)
 
 finance_survey_staterankings <- finance_survey_staterankings %>%
